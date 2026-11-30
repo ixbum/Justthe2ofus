@@ -1,0 +1,19 @@
+JUST THE TWO OF US ♡
+
+CONTENIDO
+- index.html: página principal.
+- assets/: imágenes de las 12 páginas exportadas del diseño original.
+
+PARA PUBLICAR EN GITHUB PAGES
+1. Descomprime just-the-two-of-us-html.zip.
+2. Sube index.html y la carpeta assets completa al directorio raíz de tu repositorio.
+3. En GitHub, abre Settings > Pages.
+4. En Build and deployment, selecciona Deploy from a branch, elige tu rama (por ejemplo, main) y la carpeta /(root). Guarda.
+5. Espera a que GitHub Pages publique el sitio.
+
+INTERACCIÓN
+- Se conservan las páginas y el diseño visual del archivo de presentación.
+- Los botones y enlaces internos llevan a sus páginas correspondientes.
+- Las tres tarjetas de canciones abren su respectiva dedicatoria.
+- Los reproductores enlazan a los mismos tres enlaces de YouTube del archivo original.
+- En las páginas de cartas, usa el botón Atrás del navegador para volver al índice.

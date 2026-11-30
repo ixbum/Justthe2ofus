@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17264a">
+<title>Just the two of us ♡</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#111a35}
+body{display:flex;align-items:center;justify-content:center;min-height:100svh;overflow:hidden}
+#stage{position:relative;width:min(100vw,141.45svh);aspect-ratio:21374100/15113000;max-height:100svh;overflow:hidden;background:#fff}
+#page{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.hotspot{position:absolute;display:block;z-index:2;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hotspot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-aspect-ratio: 1/1){#stage{width:100vw;height:auto;max-height:none}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Presentación interactiva de aniversario">
+<img id="page" src="assets/slide-1.webp" alt="Just the two of us">
+<div id="hotspots"></div>
+</main>
+<script>
+const page=document.getElementById('page');
+const layer=document.getElementById('hotspots');
+let current=1;
+const external={
+  10:'https://youtu.be/Q49pnA4jsp8?si=E5WyUMoyJ2AMG8jv',
+  11:'https://youtu.be/Nnz2POQIHfs?si=8wVCIeNwhMC79tYm',
+  12:'https://youtu.be/opXPS4T9xC8?si=1mQxvn31U98EsSS6'
+};
+// Rectangles use percentages of the original 21374100 × 15113000 slide.
+const areas={
+  1:[['45','76','10','13',2,'Abrir']],
+  2:[['7','7','8','9',1,'Volver'],['88','7','8','9',3,'Continuar']],
+  3:[['8','39','39','39',4,'Cartas'],['56','39','37','39',5,'Música'],['7','7','8','9',2,'Volver']],
+  4:[['7','7','8','9',3,'Volver'],['13','65','27','5',6,'My one and only'],['13','70','27','5',7,'So happy together'],['13','75','27','5',8,'My everything']],
+  5:[['7','7','8','9',3,'Volver'],['59','74','30','7',9,'Escuchar melodías']],
+  6:[],7:[],8:[],
+  9:[['53','25','38','22',10,'Love - wave to earth'],['53','47','38','22',11,'Venus - Zoé'],['53','68','38','22',12,'Bésame mucho']],
+  10:[['0','0','48','100','external','Abrir canción en YouTube']],
+  11:[['0','0','48','100','external','Abrir canción en YouTube']],
+  12:[['0','0','48','100','external','Abrir canción en YouTube']]
+};
+function addArea([x,y,w,h,d,label]){
+  const a=document.createElement('a');
+  a.className='hotspot'; a.href=d==='external'?external[current]:'#slide-'+d;
+  a.setAttribute('aria-label',label); a.title=label;
+  a.style.left=x+'%';a.style.top=y+'%';a.style.width=w+'%';a.style.height=h+'%';
+  if(d==='external'){a.target='_blank';a.rel='noopener noreferrer'}
+  else a.addEventListener('click',e=>{e.preventDefault();go(Number(d))});
+  layer.appendChild(a);
+}
+function render(){
+  page.src=`assets/slide-${current}.webp`;
+  page.alt=`Página ${current} de 12`;
+  layer.replaceChildren();
+  (areas[current]||[]).forEach(addArea);
+  document.title=current===1?'Just the two of us ♡':`Just the two of us ♡ · ${current}`;
+}
+function go(n){
+  if(n<1||n>12)return;
+  current=n;
+  history.pushState({slide:n},'',`#slide-${n}`);
+  render();
+}
+window.addEventListener('popstate',e=>{
+  const n=e.state?.slide || Number(location.hash.match(/slide-(\\d+)/)?.[1]) || 1;
+  current=n;render();
+});
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && current>=6 && current<=8)go(4);
+  if(e.key==='ArrowLeft' && current>=6 && current<=8)go(4);
+});
+if(location.hash){const n=Number(location.hash.match(/slide-(\\d+)/)?.[1]);if(n>=1&&n<=12)current=n}
+history.replaceState({slide:current},'',`#slide-${current}`);
+render();
+</script>
+</body>
+</html>
